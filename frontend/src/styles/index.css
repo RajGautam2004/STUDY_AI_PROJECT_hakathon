@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply text-navy font-body antialiased;
+  background: var(--moon-bg);
+  background-attachment: fixed;
+  min-height: 100%;
+}
+
+:root {
+  --moon-bg:
+    radial-gradient(circle at 12% -5%, rgba(245, 213, 224, 0.9), transparent 45%),
+    radial-gradient(circle at 100% 0%, rgba(102, 103, 171, 0.35), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(123, 51, 126, 0.18), transparent 45%),
+    linear-gradient(180deg, #fbf5fa 0%, #f3e9f6 55%, #ece1f3 100%);
+}
+
+::selection {
+  background: #7b337e;
+  color: #fff;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d9c3e8; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #a98fc4; }
+
+/* ---------- Cards (soft dreamy glass) ---------- */
+.card {
+  @apply bg-white/70 border border-white rounded-[28px] shadow-card backdrop-blur-sm;
+}
+
+.card-solid {
+  @apply bg-white rounded-[28px] shadow-card border border-white;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:-translate-y-1.5 hover:shadow-cardHover;
+}
+
+.panel-dark {
+  @apply text-white rounded-[28px] shadow-glow relative overflow-hidden;
+  background: linear-gradient(135deg, #7b337e 0%, #420d4b 55%, #210635 100%);
+}
+
+/* ---------- Buttons: soft dreamy pill style ---------- */
+.btn-primary {
+  @apply relative inline-flex items-center justify-center gap-2 text-white font-display font-semibold px-6 py-3 rounded-full shadow-pop
+    transition-all duration-200 ease-out
+    hover:brightness-105 hover:-translate-y-0.5 hover:shadow-cardHover
+    active:translate-y-0 active:shadow-popSm
+    disabled:opacity-50 disabled:cursor-not-allowed;
+  background: linear-gradient(90deg, #6667ab, #7b337e);
+  background-size: 160% auto;
+}
+.btn-primary:hover { background-position: right center; }
+
+.btn-secondary {
+  @apply relative inline-flex items-center justify-center gap-2 bg-white text-deep font-display font-semibold
+    px-6 py-3 rounded-full shadow-popGhost border border-mist
+    transition-all duration-200 ease-out
+    hover:-translate-y-0.5 hover:border-sky hover:shadow-card
+    active:translate-y-0
+    disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center gap-1.5 text-teal font-semibold hover:text-deep transition;
+}
+
+.btn-danger {
+  @apply relative inline-flex items-center justify-center gap-2 bg-white text-bad font-display font-semibold
+    px-4 py-2 rounded-full border border-bad/25 shadow-popGhost
+    transition-all duration-200 hover:bg-bad/5 hover:-translate-y-0.5
+    active:translate-y-0;
+}
+
+.icon-btn {
+  @apply w-11 h-11 flex items-center justify-center rounded-full bg-white shadow-popSm
+    text-deep transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card active:translate-y-0;
+}
+
+/* ---------- Inputs ---------- */
+.input {
+  @apply w-full bg-white border-2 border-mist rounded-2xl px-4 py-3 text-navy placeholder:text-steel/60
+    focus:outline-none focus:border-sky focus:ring-4 focus:ring-sky/15 transition-all;
+}
+
+.label {
+  @apply text-xs uppercase tracking-wider text-steel font-bold mb-1.5 block;
+}
+
+/* ---------- Misc ---------- */
+.badge {
+  @apply inline-flex items-center gap-1 bg-mist/70 text-deep text-xs font-bold px-3 py-1 rounded-full;
+}
+
+.badge-ok {
+  @apply inline-flex items-center gap-1 bg-ok/15 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full;
+}
+
+.badge-pop {
+  @apply inline-flex items-center gap-1 text-white text-xs font-bold px-3 py-1 rounded-full shadow-glowSoft;
+  background: linear-gradient(90deg, #6667ab, #7b337e);
+}
+
+.speech-bubble {
+  @apply relative bg-white rounded-3xl px-5 py-3 shadow-card text-sm text-deep font-semibold text-center;
+}
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 3px;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #420d4b 0%, #7b337e 35%, #6667ab 65%, #420d4b 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+.progress-track {
+  @apply w-full bg-mist/60 rounded-full h-3 overflow-hidden shadow-inner;
+}
+.progress-fill {
+  @apply h-full rounded-full transition-all duration-500;
+  background: linear-gradient(90deg, #6667ab, #7b337e);
+}
+
+.perspective { perspective: 1200px; }
+
+.tab-btn {
+  @apply inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full font-display font-semibold text-sm transition-all duration-200;
+}
+.tab-btn-active {
+  @apply text-white shadow-popSm;
+  background: linear-gradient(90deg, #6667ab, #7b337e);
+}
+.tab-btn-inactive {
+  @apply text-steel hover:text-deep hover:bg-white/70;
+}
+
+/* ---------- Dreamy ambient blobs ---------- */
+.orb {
+  @apply absolute rounded-full blur-3xl pointer-events-none animate-drift;
+  background: radial-gradient(circle, rgba(102,103,171,0.35), transparent 70%);
+}
+.orb-blush {
+  background: radial-gradient(circle, rgba(245,213,224,0.8), transparent 70%);
+}
+
+.glow-ring {
+  box-shadow: 0 0 0 4px rgba(102,103,171,0.1), 0 0 34px rgba(123,51,126,0.15);
+}
+
+/* icon chip used in dashboard-style cards instead of colorful emoji */
+.icon-chip {
+  @apply w-12 h-12 rounded-2xl flex items-center justify-center text-white shrink-0;
+  background: linear-gradient(135deg, #6667ab, #7b337e);
+}
