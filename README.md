@@ -1,5 +1,7 @@
 # 📚 StudyMate AI — Your Personal Study Companion
 
+https://study-ai-project-hakathon-eta.vercel.app/
+
 A full-stack AI-powered study platform with **personalized study plans, smart quizzes, flashcards, AI chatbot with citations, certificates, and video recommendations**.
 
 **Features:**
@@ -342,7 +344,7 @@ A: Forever — stored in SQLite. You can delete old quizzes/chats via delete end
 A: Yes! Both backend and frontend run anywhere Node.js runs (your server, VPS, Docker, etc).
 
 ---
-
+https://study-ai-project-hakathon-eta.vercel.app/
 **Built with ❤️ by StudyMate Team**
 
 Questions? Open an issue or reach out!
